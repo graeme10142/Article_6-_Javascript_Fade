@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Image Fade Effects Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>JavaScript Image Fade Effects</h1>
+        <p>Smooth, performant fade techniques using vanilla JavaScript and CSS</p>
+    </header>
+
+    <main>
+        <!-- Demo 1: Basic Fade Toggle -->
+        <section class="demo-section">
+            <h2>1. Basic Fade Toggle</h2>
+            <p>Click the button to fade the image in and out.</p>
+            
+            <div class="demo-container">
+                <div class="image-container">
+                    <img 
+                        src="https://res.cloudinary.com/demo/image/upload/w_400,q_auto,f_auto/sample.jpg" 
+                        alt="Demo image" 
+                        class="fade-image visible" 
+                        id="toggleImage"
+                    >
+                </div>
+                <button id="fadeToggle" class="demo-btn">Toggle Fade</button>
+            </div>
+
+            <details>
+                <summary>View Code</summary>
+                <pre><code>// JavaScript
+const image = document.getElementById('toggleImage');
+const toggleBtn = document.getElementById('fadeToggle');
+
+toggleBtn.addEventListener('click', function() {
+    image.classList.toggle('visible');
+});
+
+/* CSS */
+.fade-image {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+.fade-image.visible {
+    opacity: 1;
+}</code></pre>
+            </details>
+        </section>
+
+        <!-- Demo 2: Fade on Load -->
+        <section class="demo-section">
+            <h2>2. Fade on Load</h2>
+            <p>Click "Reload Image" to see the fade-in effect when an image loads.</p>
+            
+            <div class="demo-container">
+                <div class="image-container">
+                    <img 
+                        src="https://res.cloudinary.com/demo/image/upload/w_400,q_auto,f_auto/lady.jpg" 
+                        alt="Fade on load demo" 
+                        class="fade-on-load visible" 
+                        id="loadImage"
+                    >
+                </div>
+                <button id="reloadImage" class="demo-btn">Reload Image</button>
+            </div>
+
+            <details>
+                <summary>View Code</summary>
+                <pre><code>// JavaScript
+image.addEventListener('load', function() {
+    image.classList.add('visible');
+});
+
+// To reload: remove class, change src to trigger new load
+image.classList.remove('visible');
+image.src = image.src.split('?')[0] + '?t=' + Date.now();</code></pre>
+            </details>
+        </section>
+
+        <!-- Demo 3: Scroll-Triggered Fade -->
+        <section class="demo-section">
+            <h2>3. Scroll-Triggered Fade</h2>
+            <p>Scroll down to see images fade in as they enter the viewport.</p>
+            
+            <div class="scroll-demo-container">
+                <div class="image-container">
+                    <img 
+                        src="https://res.cloudinary.com/demo/image/upload/w_400,q_auto,f_auto/cld-sample.jpg" 
+                        alt="Scroll fade 1" 
+                        class="fade-on-scroll"
+                    >
+                </div>
+                <div class="image-container">
+                    <img 
+                        src="https://res.cloudinary.com/demo/image/upload/w_400,q_auto,f_auto/cld-sample-2.jpg" 
+                        alt="Scroll fade 2" 
+                        class="fade-on-scroll"
+                    >
+                </div>
+                <div class="image-container">
+                    <img 
+                        src="https://res.cloudinary.com/demo/image/upload/w_400,q_auto,f_auto/cld-sample-3.jpg" 
+                        alt="Scroll fade 3" 
+                        class="fade-on-scroll"
+                    >
+                </div>
+            </div>
+
+            <details>
+                <summary>View Code</summary>
+                <pre><code>// JavaScript - Intersection Observer
+const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.2,
+    rootMargin: '0px 0px -50px 0px'
+});
+
+document.querySelectorAll('.fade-on-scroll').forEach(function(img) {
+    observer.observe(img);
+});</code></pre>
+            </details>
+        </section>
+
+        <!-- Demo 4: Hover Overlay -->
+        <section class="demo-section">
+            <h2>4. Hover Overlay</h2>
+            <p>Hover over the image to reveal product information.</p>
+            
+            <div class="demo-container">
+                <div class="hover-container">
+                    <img 
+                        src="https://res.cloudinary.com/demo/image/upload/w_400,q_auto,f_auto/shoes.jpg" 
+                        alt="Product" 
+                        class="product-image"
+                    >
+                    <div class="overlay">
+                        <h3>Premium Sneakers</h3>
+                        <p>$129.99</p>
+                    </div>
+                </div>
+            </div>
+
+            <details>
+                <summary>View Code</summary>
+                <pre><code>/* CSS only - no JavaScript needed */
+.hover-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.hover-container:hover .overlay {
+    opacity: 1;
+}</code></pre>
+            </details>
+        </section>
+
+        <!-- Demo 5: Click Reveal -->
+        <section class="demo-section">
+            <h2>5. Click Reveal</h2>
+            <p>Click the image to toggle the overlay.</p>
+            
+            <div class="demo-container">
+                <div class="click-reveal">
+                    <img 
+                        src="https://res.cloudinary.com/demo/image/upload/w_400,q_auto,f_auto/dog.jpg" 
+                        alt="Click reveal" 
+                        class="product-image"
+                    >
+                    <div class="overlay click-overlay">
+                        <h3>Good Boy!</h3>
+                        <p>Click again to hide</p>
+                    </div>
+                </div>
+            </div>
+
+            <details>
+                <summary>View Code</summary>
+                <pre><code>// JavaScript
+const containers = document.querySelectorAll('.click-reveal');
+
+containers.forEach(function(container) {
+    container.addEventListener('click', function() {
+        const overlay = this.querySelector('.overlay');
+        overlay.classList.toggle('visible');
+    });
+});</code></pre>
+            </details>
+        </section>
+
+        <!-- Demo 6: Crossfade Slideshow -->
+        <section class="demo-section">
+            <h2>6. Crossfade Slideshow</h2>
+            <p>Images automatically crossfade every 3 seconds.</p>
+            
+            <div class="demo-container">
+                <div class="slideshow-container">
+                    <img 
+                        src="https://res.cloudinary.com/demo/image/upload/w_500,q_auto,f_auto/cld-sample.jpg" 
+                        alt="Slide 1" 
+                        class="slideshow-image active"
+                    >
+                    <img 
+                        src="https://res.cloudinary.com/demo/image/upload/w_500,q_auto,f_auto/cld-sample-2.jpg" 
+                        alt="Slide 2" 
+                        class="slideshow-image"
+                    >
+                    <img 
+                        src="https://res.cloudinary.com/demo/image/upload/w_500,q_auto,f_auto/cld-sample-3.jpg" 
+                        alt="Slide 3" 
+                        class="slideshow-image"
+                    >
+                    <img 
+                        src="https://res.cloudinary.com/demo/image/upload/w_500,q_auto,f_auto/cld-sample-4.jpg" 
+                        alt="Slide 4" 
+                        class="slideshow-image"
+                    >
+                </div>
+                <div class="slideshow-indicators" id="slideshowIndicators"></div>
+            </div>
+
+            <details>
+                <summary>View Code</summary>
+                <pre><code>// JavaScript
+const images = document.querySelectorAll('.slideshow-image');
+let currentIndex = 0;
+
+function crossfade(nextIndex) {
+    images[currentIndex].classList.remove('active');
+    images[nextIndex].classList.add('active');
+    currentIndex = nextIndex;
+}
+
+setInterval(function() {
+    const nextIndex = (currentIndex + 1) % images.length;
+    crossfade(nextIndex);
+}, 3000);</code></pre>
+            </details>
+        </section>
+
+        <!-- Demo 7: Timing Functions -->
+        <section class="demo-section">
+            <h2>7. Timing Functions Comparison</h2>
+            <p>Click "Animate All" to compare different easing functions.</p>
+            
+            <div class="timing-demo">
+                <div class="timing-row">
+                    <span class="timing-label">linear</span>
+                    <div class="timing-track">
+                        <div class="timing-dot fade-linear"></div>
+                    </div>
+                </div>
+                <div class="timing-row">
+                    <span class="timing-label">ease</span>
+                    <div class="timing-track">
+                        <div class="timing-dot fade-ease"></div>
+                    </div>
+                </div>
+                <div class="timing-row">
+                    <span class="timing-label">ease-in</span>
+                    <div class="timing-track">
+                        <div class="timing-dot fade-ease-in"></div>
+                    </div>
+                </div>
+                <div class="timing-row">
+                    <span class="timing-label">ease-out</span>
+                    <div class="timing-track">
+                        <div class="timing-dot fade-ease-out"></div>
+                    </div>
+                </div>
+                <div class="timing-row">
+                    <span class="timing-label">ease-in-out</span>
+                    <div class="timing-track">
+                        <div class="timing-dot fade-ease-in-out"></div>
+                    </div>
+                </div>
+                <div class="timing-row">
+                    <span class="timing-label">cubic-bezier</span>
+                    <div class="timing-track">
+                        <div class="timing-dot fade-custom"></div>
+                    </div>
+                </div>
+            </div>
+            <button id="animateTiming" class="demo-btn">Animate All</button>
+
+            <details>
+                <summary>View Code</summary>
+                <pre><code>/* CSS timing functions */
+.fade-linear { transition: all 1s linear; }
+.fade-ease { transition: all 1s ease; }
+.fade-ease-in { transition: all 1s ease-in; }
+.fade-ease-out { transition: all 1s ease-out; }
+.fade-ease-in-out { transition: all 1s ease-in-out; }
+.fade-custom { transition: all 1s cubic-bezier(0.4, 0, 0.2, 1); }</code></pre>
+            </details>
+        </section>
+
+        <!-- Demo 8: Cloudinary LQIP Progressive Loading -->
+        <section class="demo-section">
+            <h2>8. Cloudinary LQIP Progressive Loading</h2>
+            <p>Click "Load Images" to see placeholder-to-sharp transitions. The tiny blurred placeholders load instantly, then fade to full quality.</p>
+            
+            <div class="demo-container">
+                <button id="loadLqip" class="demo-btn">Load Images</button>
+                <button id="resetLqip" class="demo-btn btn-secondary">Reset</button>
+            </div>
+
+            <div class="lqip-grid">
+                <div class="progressive-image-container" data-style="blur">
+                    <img 
+                        class="placeholder" 
+                        src="https://res.cloudinary.com/demo/image/upload/e_blur:1000,q_auto:low,w_50/cld-sample-5.jpg"
+                        alt="Loading..."
+                    >
+                    <img 
+                        class="full-image" 
+                        data-src="https://res.cloudinary.com/demo/image/upload/w_400,q_auto,f_auto/cld-sample-5.jpg"
+                        alt="Mountain landscape"
+                    >
+                    <span class="lqip-label">Blur Effect</span>
+                </div>
+
+                <div class="progressive-image-container" data-style="pixelate">
+                    <img 
+                        class="placeholder pixelate" 
+                        src="https://res.cloudinary.com/demo/image/upload/e_pixelate:20,q_auto:low,w_50/cld-sample.jpg"
+                        alt="Loading..."
+                    >
+                    <img 
+                        class="full-image" 
+                        data-src="https://res.cloudinary.com/demo/image/upload/w_400,q_auto,f_auto/cld-sample.jpg"
+                        alt="Food platter"
+                    >
+                    <span class="lqip-label">Pixelate Effect</span>
+                </div>
+
+                <div class="progressive-image-container" data-style="color">
+                    <img 
+                        class="placeholder color-placeholder" 
+                        src="https://res.cloudinary.com/demo/image/upload/e_blur:2000,q_1,w_1/cld-sample-2.jpg"
+                        alt="Loading..."
+                    >
+                    <img 
+                        class="full-image" 
+                        data-src="https://res.cloudinary.com/demo/image/upload/w_400,q_auto,f_auto/cld-sample-2.jpg"
+                        alt="Beach scene"
+                    >
+                    <span class="lqip-label">Dominant Color</span>
+                </div>
+            </div>
+
+            <details>
+                <summary>View Code</summary>
+                <pre><code>&lt;!-- HTML Structure --&gt;
+&lt;div class="progressive-image-container"&gt;
+    &lt;img class="placeholder" 
+         src="...e_blur:1000,q_auto:low,w_50/image.jpg"&gt;
+    &lt;img class="full-image" 
+         data-src="...q_auto,f_auto/image.jpg"&gt;
+&lt;/div&gt;
+
+// JavaScript
+const fullImage = container.querySelector('.full-image');
+const placeholder = container.querySelector('.placeholder');
+
+fullImage.src = fullImage.dataset.src;
+
+fullImage.addEventListener('load', function() {
+    fullImage.classList.add('loaded');
+    placeholder.classList.add('hidden');
+});
+
+/* Cloudinary URL transformations */
+// Blur:     e_blur:1000,q_auto:low,w_50
+// Pixelate: e_pixelate:20,q_auto:low,w_50  
+// Color:    e_blur:2000,q_1,w_1</code></pre>
+            </details>
+        </section>
+
+        <!-- Demo 9: LQIP + Lazy Loading Combined -->
+        <section class="demo-section">
+            <h2>9. LQIP + Lazy Loading</h2>
+            <p>Scroll down to trigger lazy loading with progressive fade effect.</p>
+            
+            <div class="lazy-grid">
+                <div class="progressive-image-container lazy-load">
+                    <img 
+                        class="placeholder" 
+                        src="https://res.cloudinary.com/demo/image/upload/e_blur:1000,q_auto:low,w_50/balloons.jpg"
+                        alt="Loading..."
+                    >
+                    <img 
+                        class="full-image" 
+                        data-src="https://res.cloudinary.com/demo/image/upload/w_400,q_auto,f_auto/balloons.jpg"
+                        alt="Hot air balloons"
+                    >
+                </div>
+                <div class="progressive-image-container lazy-load">
+                    <img 
+                        class="placeholder" 
+                        src="https://res.cloudinary.com/demo/image/upload/e_blur:1000,q_auto:low,w_50/coffee.jpg"
+                        alt="Loading..."
+                    >
+                    <img 
+                        class="full-image" 
+                        data-src="https://res.cloudinary.com/demo/image/upload/w_400,q_auto,f_auto/coffee.jpg"
+                        alt="Coffee cup"
+                    >
+                </div>
+                <div class="progressive-image-container lazy-load">
+                    <img 
+                        class="placeholder" 
+                        src="https://res.cloudinary.com/demo/image/upload/e_blur:1000,q_auto:low,w_50/kitten.jpg"
+                        alt="Loading..."
+                    >
+                    <img 
+                        class="full-image" 
+                        data-src="https://res.cloudinary.com/demo/image/upload/w_400,q_auto,f_auto/kitten.jpg"
+                        alt="Kitten"
+                    >
+                </div>
+            </div>
+
+            <details>
+                <summary>View Code</summary>
+                <pre><code>// Intersection Observer + LQIP
+const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+            const container = entry.target;
+            const fullImage = container.querySelector('.full-image');
+            const placeholder = container.querySelector('.placeholder');
+            
+            fullImage.src = fullImage.dataset.src;
+            
+            fullImage.addEventListener('load', function() {
+                fullImage.classList.add('loaded');
+                placeholder.classList.add('hidden');
+            });
+            
+            observer.unobserve(container);
+        }
+    });
+}, { rootMargin: '50px' });
+
+containers.forEach(function(container) {
+    observer.observe(container);
+});</code></pre>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            Built with vanilla JavaScript and <a href="https://cloudinary.com">Cloudinary</a>. 
+            <a href="https://cloudinary.com/users/register/free">Get a free account</a> to use your own images.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
